@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet" crossorigin="anonymous">
 <style>
 :root{
   --bg:#050506; --s1:#0e0e11; --s2:#16161a; --s3:#1f1f24;
@@ -667,6 +667,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets()});
   try{S.tx=await Store.all()}catch(_){S.tx=[]}
   sortTx();renderHome(true);
 })();
+/* Sin internet: guarda la app en el teléfono */
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
